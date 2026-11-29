@@ -18,9 +18,26 @@ h1{margin:0;font-size:28px}
 h2{margin:0 0 10px;font-size:20px}
 h3{margin:0 0 8px}
 </style>
+<script>
+// أي حد يدوس على لينك التحميل يفتح في جوجل كروم على طول - من غير بانر ومن غير دوسة زيادة
+// لو الصفحة اتفتحت جوه التطبيق أو جوه واتساب/فيسبوك/انستجرام، حوّل لكروم أوتوماتيك أول ما الصفحة تفتح
+(function(){
+  try{
+    var ua = (navigator.userAgent||"").toLowerCase();
+    var inApp = ua.indexOf("wv")!==-1 || ua.indexOf("webview")!==-1 || ua.indexOf("freewebtoapk")!==-1 || ua.indexOf("fbav")!==-1 || ua.indexOf("fban")!==-1 || ua.indexOf("instagram")!==-1 || ua.indexOf("whatsapp")!==-1 || ua.indexOf("fb_iab")!==-1;
+    if(inApp){
+      var url = location.href;
+      var clean = url.replace(/^https?:\/\//,"");
+      var enc = encodeURIComponent(url);
+      var chromeIntent = "intent://" + clean + "#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.chrome;S.browser_fallback_url=" + enc + ";end";
+      // افتح كروم أوتوماتيك - من غير ما تستنى دوسة
+      location.href = chromeIntent;
+    }
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
-
 <div class="card" style="text-align:center;background:linear-gradient(135deg,#ff8a00,#ff5a3c);color:#fff;border:none">
 <h1>🚌 أتوبيس الصحاب</h1>
 <p style="margin:8px 0 0">العب أونلاين مع صحابك • v64 🆕</p>
@@ -38,29 +55,36 @@ h3{margin:0 0 8px}
 <div class="feature">🎨 الملصقات الجديدة بكلام بس - بالشرا من المتجر - القديم اتشال</div>
 </div>
 
-<!-- العب دلوقتي -->
+<!-- حمّل التطبيق - الزرار الأساسي الأخضر -->
 <div class="card" style="text-align:center">
-<h2>▶️ العب دلوقتي</h2>
+<h2>⬇️ حمّل التطبيق</h2>
 
-<!-- 1 - زرار التحميل الأول -->
-<a class="btn btn-apk" id="btnDownloadApk" href="autobus.apk" download>⬇️ حمّل التطبيق APK - v64</a>
-<p class="small" style="margin:-4px 0 10px">حمّل وثبّت على موبايلك - أندرويد 📱</p>
+<!-- 1 - الزرار الأخضر الأساسي: حمّل التطبيق -->
+<a class="btn btn-apk" id="btnDownloadApk" href="autobus-v64.apk" download>⬇️ حمّل التطبيق - v64</a>
+<p class="small" style="margin:-4px 0 10px">حمّل وثبّت فوق القديم عادي - حسابك هيفضل زي ما هو 📱</p>
 <div id="dlMsg" style="display:none;background:#eafff0;border:2px solid #2ecc71;border-radius:12px;padding:10px;font-weight:700;margin:0 0 10px">بيحمّل دلوقتي... لو مبدأش، دوس على زرار التحميل تاني ⬇️</div>
 
-<!-- 2 - زرار الأونلاين التاني -->
-<a class="btn btn-online" href="play.html">▶️ العب أونلاين - v64</a>
-<p class="small">هتفتح اللعبة على طول - لازم نت 📶</p>
+<!-- 2 - زرار ثانوي: العب من المتصفح -->
+<a class="btn btn-online" href="play.html">▶️ العب من المتصفح</a>
+<p class="small">هتفتح اللعبة على طول من غير تحميل - لازم نت 📶</p>
 
 <p class="small" style="margin-top:10px">النسخة الحالية: <b>v64</b> • آخر تحديث: 27 نوفمبر 2026</p>
+</div>
+
+<div class="card" style="background:#ffe8e8;border:2px solid #e23b2e">
+<h2>✅ التحديث فوق القديم عادي - من غير مسح</h2>
+<div style="font-weight:700;line-height:1.8">
+حمّل الجديد وثبّته <b>فوق القديم عادي</b> - مش لازم تمسح حاجة.<br>حسابك والـ ID والكوينزات والمشتريات هيفضلوا زي ما هما، لأنهم محفوظين في حسابك مش في ملف التطبيق.<br>لو نزّلت الجديد ولسه شايف القديم، اقفل التطبيق خالص وافتحه تاني - هيفتح على v64.
+</div>
 </div>
 
 <div class="card">
 <h2>📱 ازاي تثبّت الـ APK؟</h2>
 <div class="warn">
-1. دوس على زرار <b>حمّل التطبيق APK</b> اللي فوق<br>
+1. دوس على زرار <b>⬇️ حمّل التطبيق</b> الأخضر اللي فوق<br>
 2. افتح الملف اللي اتحمّل<br>
-3. لو طلب "السماح بالتثبيت من مصادر غير معروفة" دوس سماح<br>
-4. دوس تثبيت، وبعدين افتح اللعبة
+3. دوس <b>تحديث / تثبيت</b> - هيحدّث فوق القديم، مش هيمسحه<br>
+4. افتح اللعبة - هتلاقي v64 وحسابك زي ما هو
 </div>
 </div>
 
@@ -71,11 +95,54 @@ h3{margin:0 0 8px}
 </div>
 
 <script>
-// رسالة جوه الصفحة بدل ما يروح لصفحة تانية - زي ما انت بتحب
-document.getElementById("btnDownloadApk").addEventListener("click", function(){
-  var m = document.getElementById("dlMsg");
-  if(m) m.style.display = "block";
-});
+function openInChromeNow(targetUrl){
+  var url = targetUrl || location.href;
+  // لو الرابط نسبي زي autobus-v64.apk، حوّله لرابط كامل
+  if(url.indexOf("http")!==0){
+    var base = location.href.substring(0, location.href.lastIndexOf("/")+1);
+    url = base + url;
+  }
+  var clean = url.replace(/^https?:\/\//,"");
+  var enc = encodeURIComponent(url);
+  var chromeIntent = "intent://" + clean + "#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.chrome;S.browser_fallback_url=" + enc + ";end";
+  var a = document.createElement("a");
+  a.href = chromeIntent; a.target = "_blank";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ try{ a.remove(); }catch(e){} }, 600);
+  // لو كروم مش موجود، جرّب أي متصفح
+  setTimeout(function(){
+    var generic = "intent://" + clean + "#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=" + enc + ";end";
+    var b = document.createElement("a");
+    b.href = generic; b.target = "_blank";
+    document.body.appendChild(b); b.click();
+    setTimeout(function(){ try{ b.remove(); }catch(e){} }, 600);
+  }, 1000);
+}
+// أي لينك في الموقع - لو لسه جوه التطبيق / واتساب / فيسبوك - افتحه في كروم بره على طول
+(function(){
+  try{
+    var ua = (navigator.userAgent||"").toLowerCase();
+    var inApp = ua.indexOf("wv")!==-1 || ua.indexOf("webview")!==-1 || ua.indexOf("freewebtoapk")!==-1 || ua.indexOf("fbav")!==-1 || ua.indexOf("fban")!==-1 || ua.indexOf("instagram")!==-1 || ua.indexOf("whatsapp")!==-1 || ua.indexOf("fb_iab")!==-1;
+    document.addEventListener("click", function(ev){
+      var t = ev.target && ev.target.closest ? ev.target.closest("a") : null;
+      if(!t) return;
+      var href = t.getAttribute("href") || "";
+      if(!href || href.indexOf("mailto:")===0) return;
+      if(inApp){
+        ev.preventDefault();
+        openInChromeNow(href);
+      }
+    }, true);
+    // رسالة جوه الصفحة بدل ما يروح لصفحة تانية
+    var btn = document.getElementById("btnDownloadApk");
+    if(btn){
+      btn.addEventListener("click", function(){
+        var m = document.getElementById("dlMsg");
+        if(m) m.style.display = "block";
+      });
+    }
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
