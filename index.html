@@ -18,24 +18,7 @@ h1{margin:0;font-size:28px}
 h2{margin:0 0 10px;font-size:20px}
 h3{margin:0 0 8px}
 </style>
-<script>
-// أي حد يدوس على لينك التحميل يفتح في جوجل كروم على طول - من غير بانر ومن غير دوسة زيادة
-// لو الصفحة اتفتحت جوه التطبيق أو جوه واتساب/فيسبوك/انستجرام، حوّل لكروم أوتوماتيك أول ما الصفحة تفتح
-(function(){
-  try{
-    var ua = (navigator.userAgent||"").toLowerCase();
-    var inApp = ua.indexOf("wv")!==-1 || ua.indexOf("webview")!==-1 || ua.indexOf("freewebtoapk")!==-1 || ua.indexOf("fbav")!==-1 || ua.indexOf("fban")!==-1 || ua.indexOf("instagram")!==-1 || ua.indexOf("whatsapp")!==-1 || ua.indexOf("fb_iab")!==-1;
-    if(inApp){
-      var url = location.href;
-      var clean = url.replace(/^https?:\/\//,"");
-      var enc = encodeURIComponent(url);
-      var chromeIntent = "intent://" + clean + "#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.chrome;S.browser_fallback_url=" + enc + ";end";
-      // افتح كروم أوتوماتيك - من غير ما تستنى دوسة
-      location.href = chromeIntent;
-    }
-  }catch(e){}
-})();
-</script>
+<!-- التحميل بيشتغل بدوسة المستخدم نفسها - مش أوتوماتيك، لأن الـ WebView بيمنع التحويل الأوتوماتيك -->
 </head>
 <body>
 <div class="card" style="text-align:center;background:linear-gradient(135deg,#ff8a00,#ff5a3c);color:#fff;border:none">
@@ -60,7 +43,9 @@ h3{margin:0 0 8px}
 <h2>⬇️ حمّل التطبيق</h2>
 
 <!-- 1 - الزرار الأخضر الأساسي: حمّل التطبيق -->
-<a class="btn btn-apk" id="btnDownloadApk" href="autobus-v64.apk" download>⬇️ حمّل التطبيق - v64</a>
+<a class="btn btn-apk" id="btnDownloadApk" href="intent://hshambdaltwab364-del.github.io/autobus-game/autobus-v64.apk#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fhshambdaltwab364-del.github.io%2Fautobus-game%2Fautobus-v64.apk;end">⬇️ حمّل التطبيق - v64</a>
+<button class="btn btn-online" id="btnCopyLink" style="margin-top:8px">📋 انسخ لينك التحميل - لو مبدأش، الصقه في كروم</button>
+<p class="small" style="direction:ltr;word-break:break-all">https://hshambdaltwab364-del.github.io/autobus-game/autobus-v64.apk</p>
 <p class="small" style="margin:-4px 0 10px">حمّل وثبّت فوق القديم عادي - حسابك هيفضل زي ما هو 📱</p>
 <div id="dlMsg" style="display:none;background:#eafff0;border:2px solid #2ecc71;border-radius:12px;padding:10px;font-weight:700;margin:0 0 10px">بيحمّل دلوقتي... لو مبدأش، دوس على زرار التحميل تاني ⬇️</div>
 
@@ -96,49 +81,58 @@ h3{margin:0 0 8px}
 
 <script>
 function openInChromeNow(targetUrl){
+  // دوسة مباشرة: location.href = intent في نفس الدوسة - الـ WebView بيقبلها، والـ a.click() الوهمي كان بيتمنع
   var url = targetUrl || location.href;
-  // لو الرابط نسبي زي autobus-v64.apk، حوّله لرابط كامل
-  if(url.indexOf("http")!==0){
+  if(url.indexOf("http")!==0 && url.indexOf("intent:")!==0){
     var base = location.href.substring(0, location.href.lastIndexOf("/")+1);
     url = base + url;
   }
+  if(url.indexOf("intent:")===0){ window.location.href = url; return; }
   var clean = url.replace(/^https?:\/\//,"");
   var enc = encodeURIComponent(url);
-  var chromeIntent = "intent://" + clean + "#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.chrome;S.browser_fallback_url=" + enc + ";end";
-  var a = document.createElement("a");
-  a.href = chromeIntent; a.target = "_blank";
-  document.body.appendChild(a); a.click();
-  setTimeout(function(){ try{ a.remove(); }catch(e){} }, 600);
-  // لو كروم مش موجود، جرّب أي متصفح
+  var chromeIntent = "intent://" + clean + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;S.browser_fallback_url=" + enc + ";end";
+  window.location.href = chromeIntent;
   setTimeout(function(){
-    var generic = "intent://" + clean + "#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=" + enc + ";end";
-    var b = document.createElement("a");
-    b.href = generic; b.target = "_blank";
-    document.body.appendChild(b); b.click();
-    setTimeout(function(){ try{ b.remove(); }catch(e){} }, 600);
-  }, 1000);
+    var generic = "intent://" + clean + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=" + enc + ";end";
+    window.location.href = generic;
+  }, 1200);
 }
-// أي لينك في الموقع - لو لسه جوه التطبيق / واتساب / فيسبوك - افتحه في كروم بره على طول
+// أي لينك في الموقع: دوسة مباشرة لكروم
 (function(){
   try{
-    var ua = (navigator.userAgent||"").toLowerCase();
-    var inApp = ua.indexOf("wv")!==-1 || ua.indexOf("webview")!==-1 || ua.indexOf("freewebtoapk")!==-1 || ua.indexOf("fbav")!==-1 || ua.indexOf("fban")!==-1 || ua.indexOf("instagram")!==-1 || ua.indexOf("whatsapp")!==-1 || ua.indexOf("fb_iab")!==-1;
     document.addEventListener("click", function(ev){
       var t = ev.target && ev.target.closest ? ev.target.closest("a") : null;
       if(!t) return;
       var href = t.getAttribute("href") || "";
       if(!href || href.indexOf("mailto:")===0) return;
+      // زرار التحميل نفسه href بتاعه intent جاهز - سيبه يشتغل بدوسة المستخدم، متوقفوش
+      if(t.id==="btnDownloadApk") return;
+      var ua = (navigator.userAgent||"").toLowerCase();
+      var inApp = ua.indexOf("wv")!==-1 || ua.indexOf("webview")!==-1 || ua.indexOf("freewebtoapk")!==-1 || ua.indexOf("fbav")!==-1 || ua.indexOf("fban")!==-1 || ua.indexOf("instagram")!==-1 || ua.indexOf("whatsapp")!==-1 || ua.indexOf("fb_iab")!==-1;
       if(inApp){
         ev.preventDefault();
         openInChromeNow(href);
       }
     }, true);
-    // رسالة جوه الصفحة بدل ما يروح لصفحة تانية
     var btn = document.getElementById("btnDownloadApk");
     if(btn){
       btn.addEventListener("click", function(){
         var m = document.getElementById("dlMsg");
         if(m) m.style.display = "block";
+        // لو الـ Intent اتمنع، بعد ثانيتين جرّب نفتح الـ APK نفسه بـ https - بعض الموبايلات بتنزّله من هنا
+        setTimeout(function(){
+          var still = document.getElementById("dlMsg");
+          if(still && still.style.display==="block"){
+            // متعملش تحويل أوتوماتيك - سيب المستخدم يدوس نسخ لو محتاج
+          }
+        }, 2000);
+      });
+    }
+    var copyBtn = document.getElementById("btnCopyLink");
+    if(copyBtn){
+      copyBtn.addEventListener("click", function(){
+        var u = "https://hshambdaltwab364-del.github.io/autobus-game/autobus-v64.apk";
+        try{ navigator.clipboard.writeText(u).then(function(){ alert("✅ اللينك اتنسخ - افتح كروم والصقه في شريط العنوان"); }); }catch(e){ prompt("انسخ اللينك ده والصقه في كروم:", u); }
       });
     }
   }catch(e){}
